@@ -30,6 +30,6 @@ From the unpacked competition kit (Docker is not needed; the process driver repr
 node cli/makefun.mjs grade-local --kit . --bot <path to this repository> --driver process --worktree
 ```
 
-Dev-window result (frozen 24 h window, 1,440 bars): **net PnL +$17.04, 35 trades, max drawdown 0.71%, 0 rejected orders** — positive, so it passes the dev gate. Fees $2.05; at 2x fees the net PnL is still +$15.43.
+Dev-window result (frozen 24 h window, 1,440 bars): **net PnL +$17.038650, 35 trades, max drawdown 0.71%, 0 rejected orders** — positive, so it passes the dev gate. Fees $1.61; at 2x fees the net PnL is still +$15.425349. Three runs produce an identical action log (`action_log_sha256 291c93add29c31f449ca1079336edf74b3ac8a1c236ac86d114d2c2d0ed46103`, deterministic).
 
 Tuning note: the settings were picked from a grid of thousands of configurations run against an offline replica of the replay engine (validated to the cent against `grade-local` on the kit baselines and the prior entries), then checked for robustness — the same settings stay in profit on 5 of 6 earlier dev windows and on 57 of 60 block-permuted copies of the dev window (median +$17.04), and the neighbouring settings (lookback 12–20, entry 40–50 bps, hold 180 bars) give the same shape of result, so it is a plateau, not a spike.
